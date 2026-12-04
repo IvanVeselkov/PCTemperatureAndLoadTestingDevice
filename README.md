@@ -134,9 +134,13 @@ MSI Afterburner: обнаружен (MAHMSharedMemory)
 
 ## Прошивка Arduino
 
-Скетч принимает строки из Serial и выводит их на две строки LCD. Пример прошивки
-находится в `arduino/lcd_monitor/lcd_monitor.ino`. Если в вашей библиотеке
-`LiquidCrystal_I2C` нет метода `init()`, замените его на `begin(16, 2)`.
+Прошивка находится в
+`arduino/PCTemperatureAndLoadTestingDeviceArduino/PCTemperatureAndLoadTestingDeviceArduino.ino`.
+
+Скетч принимает из Serial строки вида `C:45C 30%|G:60C 80%` и выводит части
+до и после `|` на первую и вторую строки LCD. Скорость Serial — `9600`, адрес
+LCD — `0x27` (при необходимости замените на `0x3F`). Если в вашей версии
+библиотеки `LiquidCrystal_I2C` нет метода `init()`, используйте `begin(16, 2)`.
 
 ## Устранение неполадок
 
@@ -157,6 +161,6 @@ PCTemperatureAndLoadTestingDevice/
 ├── requirements.txt            # зависимости Python
 ├── README.md
 └── arduino/
-    └── lcd_monitor/
-        └── lcd_monitor.ino     # пример прошивки Arduino
+    └── PCTemperatureAndLoadTestingDeviceArduino/
+        └── PCTemperatureAndLoadTestingDeviceArduino.ino   # прошивка Arduino
 ```
